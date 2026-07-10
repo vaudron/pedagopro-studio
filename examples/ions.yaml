@@ -1,0 +1,19 @@
+title: Les ions
+subtitle: Physique-chimie — fiche imprimable A4
+
+sections:
+  - title: Qu'est-ce qu'un ion ?
+    color: red
+    text:
+      - Un ion est un atome ou un groupe d'atomes ayant perdu ou gagné un ou plusieurs électrons.
+      - La perte d'électrons forme un cation, chargé positivement.
+      - Le gain d'électrons forme un anion, chargé négativement.
+      - Exemples : Na⁺, Cl⁻, Fe²⁺ et Cu²⁺.
+
+  - title: Le solide ionique
+    color: blue
+    text:
+      - Un solide ionique est constitué de cations et d'anions.
+      - Les ions sont rangés de manière régulière dans un cristal.
+      - L'ensemble du solide est électriquement neutre.
+      - Exemple : le chlorure de sodium, de formule NaCl.
