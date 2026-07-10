@@ -7,6 +7,15 @@ from typing import Any
 import yaml
 
 
+def _normalize_line(value: Any) -> str:
+    if isinstance(value, dict):
+        if len(value) == 1:
+            key, content = next(iter(value.items()))
+            return f"{key} : {content}".strip()
+        return " ; ".join(f"{key} : {content}" for key, content in value.items())
+    return str(value).strip()
+
+
 @dataclass(slots=True)
 class Section:
     title: str
@@ -40,18 +49,21 @@ class Course:
             section_title = str(raw.get("title", "")).strip()
             if not section_title:
                 raise ValueError(f"Le titre de la section {index} est obligatoire.")
+
             raw_text = raw.get("text", [])
             if isinstance(raw_text, str):
-                text = [line.strip() for line in raw_text.splitlines() if line.strip()]
+                values: list[Any] = [line for line in raw_text.splitlines() if line.strip()]
+            elif isinstance(raw_text, list):
+                values = raw_text
             else:
-                text = [str(line).strip() for line in raw_text if str(line).strip()]
-            sections.append(
-                Section(
-                    title=section_title,
-                    color=str(raw.get("color", "blue")),
-                    text=text,
-                )
-            )
+                values = [raw_text]
+            text = [line for value in values if (line := _normalize_line(value))]
+
+            sections.append(Section(
+                title=section_title,
+                color=str(raw.get("color", "blue")),
+                text=text,
+            ))
 
         return cls(
             title=title,
