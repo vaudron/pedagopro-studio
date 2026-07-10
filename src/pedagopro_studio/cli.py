@@ -7,13 +7,26 @@ import typer
 from .models import Course
 from .pptx_renderer import render_course
 
-app = typer.Typer(help="Générateur d'infographies PedagoPro.")
+app = typer.Typer(
+    help="Générateur d'infographies PedagoPro.",
+    no_args_is_help=True,
+)
+
+
+@app.callback()
+def main() -> None:
+    """Commande principale de PedagoPro Studio."""
 
 
 @app.command()
 def build(
     source: Path = typer.Argument(..., exists=True, readable=True, help="Fichier YAML du cours."),
-    output: Path = typer.Option(Path("output/infographie.pptx"), "--output", "-o", help="Fichier PowerPoint généré."),
+    output: Path = typer.Option(
+        Path("output/infographie.pptx"),
+        "--output",
+        "-o",
+        help="Fichier PowerPoint généré.",
+    ),
 ) -> None:
     """Génère une infographie PowerPoint A4 éditable."""
     try:
