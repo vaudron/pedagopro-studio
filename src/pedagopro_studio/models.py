@@ -21,6 +21,7 @@ class Section:
     title: str
     color: str = "blue"
     text: list[str] = field(default_factory=list)
+    kind: str = "text"
 
 
 @dataclass(slots=True)
@@ -63,6 +64,7 @@ class Course:
                 title=section_title,
                 color=str(raw.get("color", "blue")),
                 text=text,
+                kind=str(raw.get("kind", "text")).strip().lower(),
             ))
 
         return cls(
